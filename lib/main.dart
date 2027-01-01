@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'core/localization/fallback.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'core/localization/strings.dart';
@@ -29,7 +29,7 @@ class IslamicApp extends ConsumerWidget {
       themeMode: s.themeMode,
       locale: Locale(s.language),
       supportedLocales: [for (final c in strings.keys) Locale(c)],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      localizationsDelegates: appDelegates,
       routerConfig: ref.watch(routerProvider),
     );
   }

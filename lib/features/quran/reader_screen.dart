@@ -6,12 +6,6 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import '../../core/localization/strings.dart';
 import 'data.dart';
 
-const reciters = {
-  'Alafasy_128kbps': 'Alafasy',
-  'Husary_128kbps': 'Husary',
-  'Abdul_Basit_Murattal_192kbps': 'Abdul Basit',
-};
-
 class ReaderScreen extends ConsumerStatefulWidget {
   const ReaderScreen({super.key, required this.surah, required this.ayah});
   final int surah, ayah;
@@ -24,7 +18,6 @@ class _ReaderState extends ConsumerState<ReaderScreen> {
   final scroll = ItemScrollController();
   final positions = ItemPositionsListener.create();
   late final StreamSubscription<PlayerState> sub;
-  String reciter = reciters.keys.first;
   int? current;
   int count = 0;
   bool repeat = false;
@@ -55,9 +48,9 @@ class _ReaderState extends ConsumerState<ReaderScreen> {
   Future<void> _play(int ayah) async {
     current = ayah;
     final file = '${widget.surah.toString().padLeft(3, '0')}'
-        '${ayah.toString().padLeft(3, '0')}.mp3';
+        '${ayah.toString().padLeft(3, '0')}.ogg';
     try {
-      await player.setUrl('https://everyayah.com/data/$reciter/$file');
+      await player.setAsset('assets/audio/$file');
       await player.setLoopMode(repeat ? LoopMode.one : LoopMode.off);
       if (scroll.isAttached) {
         scroll.scrollTo(
@@ -99,18 +92,6 @@ class _ReaderState extends ConsumerState<ReaderScreen> {
           itemBuilder: (_) => [
             for (var i = 0; i < count; i++)
               PopupMenuItem(value: i, child: Text('${i + 1}')),
-          ],
-        ),
-        PopupMenuButton<String>(
-          icon: const Icon(Icons.record_voice_over),
-          initialValue: reciter,
-          onSelected: (v) {
-            setState(() => reciter = v);
-            player.stop();
-          },
-          itemBuilder: (_) => [
-            for (final r in reciters.entries)
-              PopupMenuItem(value: r.key, child: Text(r.value)),
           ],
         ),
         IconButton(

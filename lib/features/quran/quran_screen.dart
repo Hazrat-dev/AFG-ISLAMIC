@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/localization/strings.dart';
-import '../../shared/widgets/logo.dart';
 import 'data.dart';
 
 class QuranScreen extends ConsumerStatefulWidget {
@@ -70,11 +69,7 @@ class _QuranState extends ConsumerState<QuranScreen> {
           '${s.id}' == q ||
           normalize('${s.name} ${s.latin} ${s.meaning}').contains(q)) {
         rows.add(ListTile(
-          leading: Stack(alignment: Alignment.center, children: [
-            const Logo(size: 44),
-            Text('${s.id}',
-                style: const TextStyle(color: Colors.white, fontSize: 11)),
-          ]),
+          leading: CircleAvatar(child: Text('${s.id}')),
           title: Text('${s.name}  ${s.latin}'),
           subtitle: Text('${lang == 'en' ? '${s.meaning}, ' : ''}'
               '${context.tr(s.type)}, ${s.verses.length} ${context.tr('ayahs')}'),

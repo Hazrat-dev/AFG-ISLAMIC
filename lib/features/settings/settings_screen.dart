@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/localization/strings.dart';
 import '../../core/services/settings.dart';
 
@@ -19,7 +20,12 @@ class SettingsScreen extends ConsumerWidget {
               selected: s.language == e.key,
               onSelected: (_) => n.setLanguage(e.key)),
       ]),
-      const SizedBox(height: 24),
+      const SizedBox(height: 16),
+      ListTile(
+          leading: const Icon(Icons.info_outline),
+          title: Text(context.tr('about')),
+          onTap: () => context.push('/about')),
+      const SizedBox(height: 16),
       Text(context.tr('theme')),
       Wrap(spacing: 8, children: [
         for (final m in ThemeMode.values)

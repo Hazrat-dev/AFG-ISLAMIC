@@ -5,6 +5,8 @@ import '../features/home/home_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/quran/quran_screen.dart';
 import '../features/quran/reader_screen.dart';
+import '../features/qibla/qibla_screen.dart';
+import '../features/about/about_screen.dart';
 import 'localization/strings.dart';
 
 final routerProvider = Provider<GoRouter>((ref) => GoRouter(routes: [
@@ -15,13 +17,14 @@ final routerProvider = Provider<GoRouter>((ref) => GoRouter(routes: [
           ayah: int.parse(state.uri.queryParameters['ayah'] ?? '1'),
         ),
       ),
+      GoRoute(path: '/about', builder: (_, __) => const AboutScreen()),
       ShellRoute(
         builder: (context, state, child) =>
             _Shell(path: state.uri.path, child: child),
         routes: [
           GoRoute(path: '/', builder: (_, __) => const HomeScreen()),
           GoRoute(path: '/quran', builder: (_, __) => const QuranScreen()),
-          GoRoute(path: '/qibla', builder: (_, __) => const _Later('qibla')),
+          GoRoute(path: '/qibla', builder: (_, __) => const QiblaScreen()),
           GoRoute(path: '/settings', builder: (_, __) => const SettingsScreen()),
         ],
       ),
@@ -54,13 +57,3 @@ class _Shell extends StatelessWidget {
   }
 }
 
-class _Later extends StatelessWidget {
-  const _Later(this.title);
-  final String title;
-  @override
-  Widget build(BuildContext context) => Center(
-        child: Text('${context.tr(title)}\n${context.tr('later')}',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleLarge),
-      );
-}

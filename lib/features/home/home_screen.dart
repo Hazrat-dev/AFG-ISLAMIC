@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/localization/strings.dart';
-import '../../core/theme/app_theme.dart';
+import '../prayer/prayer_card.dart';
 import '../../shared/widgets/logo.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -25,30 +25,7 @@ class HomeScreen extends StatelessWidget {
       ]),
       const SizedBox(height: 16),
       Text(date),
-      Text('${context.tr('location')}: ${context.tr('notSet')}'),
-      const SizedBox(height: 16),
-      Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: emerald,
-          borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(80), bottom: Radius.circular(12)),
-          border: Border.all(color: gold),
-        ),
-        child: DefaultTextStyle.merge(
-          style: const TextStyle(color: Colors.white),
-          child: Column(children: [
-            Text(context.tr('nextPrayer'),
-                style: text.headlineSmall?.copyWith(color: gold)),
-            Text(context.tr('prayerLater'), textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            Wrap(spacing: 16, runSpacing: 8, children: [
-              for (final p in ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'])
-                Text('${context.tr(p)}\n--:--', textAlign: TextAlign.center),
-            ]),
-          ]),
-        ),
-      ),
+      const PrayerCard(),
       const SizedBox(height: 16),
       Row(children: [
         for (final r in ['quran', 'qibla'])

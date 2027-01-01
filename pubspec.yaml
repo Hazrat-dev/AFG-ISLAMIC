@@ -1,7 +1,7 @@
 name: islamic
 description: AFG ISLAMIC - Your Complete Islamic Companion
 publish_to: none
-version: 0.2.0+2
+version: 0.3.0+3
 environment:
   sdk: ^3.5.0
 dependencies:
@@ -10,6 +10,9 @@ dependencies:
   flutter_riverpod: ^2.6.1
   go_router: ^14.0.0
   shared_preferences: ^2.3.0
+  adhan: ^2.0.0
+  geolocator: ^13.0.0
+  sensors_plus: ^6.1.0
   just_audio: ^0.9.40
   scrollable_positioned_list: ^0.3.8
 dev_dependencies:
@@ -19,3 +22,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/quran/quran.json
+    - assets/logo.png

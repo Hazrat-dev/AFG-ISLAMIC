@@ -12,11 +12,13 @@ jobs:
       - run: flutter create --platforms=android --org com.afg --project-name islamic .
       - run: sed -i 's/android:label="islamic"/android:label="AFG ISLAMIC"/' android/app/src/main/AndroidManifest.xml
       - run: grep -q 'permission.INTERNET' android/app/src/main/AndroidManifest.xml || sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
+      - run: cp -r branding/res/. android/app/src/main/res/
+      - run: sed -i 's|<application|<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>\n    <application|' android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
-      - run: flutter build apk --debug
+      - run: flutter build apk --release --split-per-abi
       - uses: actions/upload-artifact@v4
         with:
           name: afg-islamic-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: build/app/outputs/flutter-apk/app-*-release.apk
